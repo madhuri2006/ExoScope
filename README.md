@@ -1,8 +1,8 @@
-# ExoMiner
+# ExoScope
 
-[//]: # (![ExoMiner Logo.]&#40;/others/images/exominer_logo.png&#41;)
+[//]: # (![ExoScope Logo.]&#40;/others/images/ExoScope_logo.png&#41;)
 <div style="text-align: center;">
-    <img src="/others/images/exominer_logo.png" width="250" height="250" alt="Exominer Logo">
+    <img src="/others/images/ExoScope_logo.png" width="250" height="250" alt="ExoScope Logo">
 </div>
 
 #### Written by [Miguel Martinho](https://migmartinho.github.io) (miguel.martinho@nasa.gov)
@@ -15,17 +15,17 @@ on potential transiting planet candidates.
 
 ### Current main goals
 
-The main goals of the `ExoMiner` project are:
+The main goals of the `ExoScope` project are:
 
 1. Perform classification of transit signals in Kepler and TESS data;
 2. Create vetted catalogs of Threshold Crossing Events (TCEs) for Kepler and TESS runs for the exoplanet community.
 3. Validate new exoplanets using Kepler and TESS data.
 
-## ExoMiner Pipeline [**NEW**]
+## ExoScope Pipeline [**NEW**]
 
-![Pipeline Demo - Show pipeline run using the terminal](/others/media/2_run_exominer_pipeline_edited.gif)
+![Pipeline Demo - Show pipeline run using the terminal](/others/media/2_run_ExoScope_pipeline_edited.gif)
 
-The [ExoMiner Pipeline](/exominer_pipeline) is a fully integrated pipeline from TIC IDs to ExoMiner prediction scores 
+The [ExoScope Pipeline](/ExoScope_pipeline) is a fully integrated pipeline from TIC IDs to ExoScope prediction scores 
 for the corresponding 
 TESS SPOC TCEs in 2-min/FFI data. This pipeline makes use of Podman as a container framework to provide a seamless 
 experience to the user - no need for setting up the code repository and install package dependencies! Simply get the 
@@ -33,7 +33,7 @@ Podman image for your system's architecture using the [manifest](/docs/getting-s
 documentation in [here](/docs/index.md) to get started.
 
 For those interested in running the pipeline without resorting to Podman, see 
-[Running the pipeline without Podman](/docs/running-exominer-pipeline.md#running-the-pipeline-without-podman).
+[Running the pipeline without Podman](/docs/running-ExoScope-pipeline.md#running-the-pipeline-without-podman).
 
 ## Repository Overview
 
@@ -47,7 +47,7 @@ using trained models. Code under [src](/src).
 3. Model evaluation using cross-validation under [src_cv](/src_cv).
 4. Hyperparameter Optimization: use code under [src_hpo](src_hpo) to run hyperparameter optimization experiments to 
 find an optimized architecture for a given task.
-5. Model Development: use code under [models](models) to access and modify ExoMiner architectures. 
+5. Model Development: use code under [models](models) to access and modify ExoScope architectures. 
 
 ## Source Data
 
@@ -63,9 +63,9 @@ All data used in this project are publicly available. Generally, the data used c
 
 Models currently implemented in [models](models/models_keras.py):
 
-1. `ExoMiner++` [**CURRENT**]: Improved architecture for TESS. Used in TESS paper (see [References](#references)).
+1. `ExoScope++` [**CURRENT**]: Improved architecture for TESS. Used in TESS paper (see [References](#references)).
 
-![ExoMiner++ architecture.](others/images/exominer_architecture_tess.png)
+![ExoScope++ architecture.](others/images/ExoScope_architecture_tess.png)
 
 [//]: # (2. Astronet: see https://github.com/google-research/exoplanet-ml and Shallue, Christopher J., and Andrew Vanderburg. ")
 
@@ -84,11 +84,11 @@ Models currently implemented in [models](models/models_keras.py):
 ## References
 
 For more detailed information see the following publications:
-- ExoMiner for Kepler ["ExoMiner: A Highly Accurate and Explainable Deep Learning Classifier that Validates 301 New Exoplanets"](https://iopscience.iop.org/article/10.3847/1538-4357/ac4399/meta), published 2022 February 17 in the Astrophysical Journal, Volume 926, Number 2.
-- ExoMiner with Multiplicity Boost for Kepler ["Multiplicity Boost of Transit Signal Classifiers: Validation of 69 New Exoplanets using the Multiplicity Boost of ExoMiner"](https://iopscience.iop.org/article/10.3847/1538-3881/acd344/), published 2023 June 26 in the Astronomical Journal, Volume 166, Number 1.
-- ExoMiner for TESS 2-min ["ExoMiner++: Enhanced Transit Classification and a New Vetting Catalog for 2-Minute TESS Data"](https://iopscience.iop.org/article/10.3847/1538-3881/ae03a4), published 2025 October 27 in the Astronomical Journal, Volume 170, Number 5
+- ExoScope for Kepler ["ExoScope: A Highly Accurate and Explainable Deep Learning Classifier that Validates 301 New Exoplanets"](https://iopscience.iop.org/article/10.3847/1538-4357/ac4399/meta), published 2022 February 17 in the Astrophysical Journal, Volume 926, Number 2.
+- ExoScope with Multiplicity Boost for Kepler ["Multiplicity Boost of Transit Signal Classifiers: Validation of 69 New Exoplanets using the Multiplicity Boost of ExoScope"](https://iopscience.iop.org/article/10.3847/1538-3881/acd344/), published 2023 June 26 in the Astronomical Journal, Volume 166, Number 1.
+- ExoScope for TESS 2-min ["ExoScope++: Enhanced Transit Classification and a New Vetting Catalog for 2-Minute TESS Data"](https://iopscience.iop.org/article/10.3847/1538-3881/ae03a4), published 2025 October 27 in the Astronomical Journal, Volume 170, Number 5
   - **Data repository on Zenodo**: [here](https://doi.org/10.5281/zenodo.15466292)
-  - **Interactive vetting catalog**: [here](http://exominer-vetter-tess-pc-catalog.onrender.com/)
+  - **Interactive vetting catalog**: [here](http://ExoScope-vetter-tess-pc-catalog.onrender.com/)
 
 ## Credits
 
@@ -139,7 +139,7 @@ Research Center (NASA ARC).
       - Adithya Giri<sup>7</sup> (Brown Dwarfs vs Planets Classification; Structured and Adversarial Training for Transit 
        Classification Robustness)
       - Josue Ochoa<sup>7</sup> (Transit Detection)
-      - Aniket Mittal<sup>7</sup> (XAI for ExoMiner)
+      - Aniket Mittal<sup>7</sup> (XAI for ExoScope)
 
 1 - NASA Ames Research Center (NASA ARC)\
 2 - KBR Inc.\
@@ -154,7 +154,7 @@ Research Center (NASA ARC).
 
 We would like to acknowledge people that in some way supported our efforts:
 
-- A big thank you to all the interns who dedicated their time to supporting the development of ExoMiner!
+- A big thank you to all the interns who dedicated their time to supporting the development of ExoScope!
 - The SPOC team (Jon Jenkins, Joe Twicken, Doug Caldwell) at NASA Ames/SETI for their insight, knowledge, and support!
 - David Armstrong for an insightful discussion that improved our work.
 - Megan Ansdell for providing information on their code and work on Exonet.
@@ -191,12 +191,12 @@ Archive for Space Telescopes (MAST).
 ## Release Notes
 
 See [CHANGELOG.md](CHANGELOG.md) for the version-by-version history of the
-ExoMiner Pipeline, including breaking changes to output tables and new features.
+ExoScope Pipeline, including breaking changes to output tables and new features.
 
-See the [NASA Open Source Agreement (NOSA)](others/licenses/nasa_open_source_agreement_ExoMiner-18792-1.pdf) for this software release.
+See the [NASA Open Source Agreement (NOSA)](others/licenses/nasa_open_source_agreement_ExoScope-18792-1.pdf) for this software release.
 
 For external collaborators, see the 
-[Individual](ExoMiner_ARC-18792-1_Individual%20CLA.pdf) and [Corporate](others/licenses/Corporate_CLA_ExoMiner_ARC-18792-1.pdf) 
+[Individual](ExoScope_ARC-18792-1_Individual%20CLA.pdf) and [Corporate](others/licenses/Corporate_CLA_ExoScope_ARC-18792-1.pdf) 
 Contributor License Agreements.
 
 * * * * * * * * * * * * * * 
